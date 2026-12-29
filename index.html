@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Coffee Log Helper</title>
+    <title>Coffee Roasting Log Helper</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
@@ -143,7 +143,7 @@
     <header>
         <div class="head-inner">
             <div>
-                <h1 class="font-en" lang="en">Coffee Log Helper</h1>
+                <h1 class="font-en" lang="en">Coffee Roasting Log Helper</h1>
             </div>
             <span class="local">Target DTR設定のみ保存</span>
         </div>
@@ -285,7 +285,7 @@
         "use strict";
         const COLUMNS = ["Experiment", "Date", "Fan", "Power", "Green Weight", "Roasted Weight", "Weight Loss", "Yellowing", "Browning", "FC-start", "FC", "Drop", "DevTime", "DTR", "Note"];
         const DEFAULT_TARGET_DTR = "12";
-        const TARGET_DTR_KEY = "coffee-log-helper.targetDtr";
+        const TARGET_DTR_KEY = "coffee-roasting-log-helper.targetDtr";
         const DERIVED = ["Weight Loss", "DevTime", "DTR"];
         const TIMES = ["Yellowing", "Browning", "FC-start", "FC", "Drop"];
         const TIME_FIELDS = {
@@ -507,8 +507,11 @@
         function restoreTargetDtr() {
             try {
                 const saved = window.localStorage.getItem(TARGET_DTR_KEY);
-                if (saved !== null) {
-                    const normalized = normalizeTarget(saved);
+                // Import the preference from before the app was renamed.
+                const value = saved ?? window.localStorage.getItem("coffee-log-helper.targetDtr");
+                if (value !== null) {
+                    const normalized = normalizeTarget(value);
+                    if (saved === null && normalized !== null) persistTargetDtr(normalized);
                     if (normalized !== null) return normalized;
                 }
             } catch {

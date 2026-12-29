@@ -16,7 +16,7 @@ vm.runInContext(script.split("let state =")[0] + `
     const computed = calculate(row);
     assert.equal(formatLocalDate(new Date(2030, 0, 5)), "05 Jan, 2030");
     assert.equal(formatLocalDate(new Date(2031, 11, 29)), "29 Dec, 2031");
-    assert.equal(containsJapanese("Coffee Log Helper"), false);
+    assert.equal(containsJapanese("Coffee Roasting Log Helper"), false);
     assert.equal(containsJapanese("8 → 7(5:00)"), false);
     assert.equal(containsJapanese("FCの時刻"), true);
     assert.equal(containsJapanese("香り、甘さ"), true);
@@ -125,7 +125,7 @@ get("entry").reset = () => {
     get("targetDtr").value = "12";
 };
 const savedPreferences = new Map();
-const storageKey = "coffee-log-helper.targetDtr";
+const storageKey = "coffee-roasting-log-helper.targetDtr";
 const browserStorage = {
     getItem: (key) => savedPreferences.has(key) ? savedPreferences.get(key) : null,
     setItem: (key, value) => savedPreferences.set(key, String(value))
@@ -171,7 +171,8 @@ assert.ok(html.includes("--ink: #111111"));
 assert.ok(html.includes('--font-en: "IBM Plex Mono"'));
 assert.ok(html.includes('.font-en { font-family: var(--font-en); }'));
 assert.ok(html.includes('.font-ja { font-family: var(--font-ja); }'));
-assert.ok(html.includes('<h1 class="font-en" lang="en">Coffee Log Helper'));
+assert.ok(html.includes('<title>Coffee Roasting Log Helper</title>'));
+assert.ok(html.includes('<h1 class="font-en" lang="en">Coffee Roasting Log Helper'));
 assert.ok(html.includes('for="date" class="font-en"'));
 assert.ok(!html.includes("26 Dec, 2026"));
 assert.ok(!html.includes("27 Dec, 2026"));
@@ -267,6 +268,16 @@ savedPreferences.set(storageKey, "invalid");
 get("entry").reset();
 vm.runInContext(script, newPageContext());
 assert.equal(get("targetDtr").value, "12");
+savedPreferences.delete(storageKey);
+savedPreferences.set("coffee-log-helper.targetDtr", "14");
+get("entry").reset();
+vm.runInContext(script, newPageContext());
+assert.equal(get("targetDtr").value, "14");
+assert.equal(savedPreferences.get(storageKey), "14");
+savedPreferences.set(storageKey, "");
+get("entry").reset();
+vm.runInContext(script, newPageContext());
+assert.equal(get("targetDtr").value, "");
 // Storage access may fail on restricted file URLs or in private mode.
 const restrictedBrowser = {
     confirm: () => true,
@@ -280,4 +291,4 @@ input("targetDtr", "10");
 timeInput("fc", "8", "50");
 assert.equal(timeText("drop", "placeholder"), "9:49");
 assert.equal(get("copy").disabled, false);
-console.log("All Coffee Log Helper data, simulated input and storage tests passed.");
+console.log("All Coffee Roasting Log Helper data, simulated input and storage tests passed.");
