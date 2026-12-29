@@ -194,6 +194,22 @@ assert.equal(get("date").value, "");
 assert.ok(get("date").classList.contains("font-en"));
 assert.ok(get("note").classList.contains("font-ja"));
 assert.ok(get("output").classList.contains("font-en"));
+const dateField = get("date");
+const tabFromDate = (options = {}) => dateField.listeners.keydown({
+    key: "Tab",
+    currentTarget: dateField,
+    preventDefault: () => assert.fail("Tab should move focus normally"),
+    ...options
+});
+tabFromDate({ shiftKey: true });
+assert.equal(dateField.value, "");
+tabFromDate();
+assert.equal(dateField.value, dateField.placeholder);
+assert.ok(get("output").value.includes(`| ${dateField.value} |`));
+input("date", "15 Jan, 2030");
+tabFromDate();
+assert.equal(dateField.value, "15 Jan, 2030");
+input("date", "");
 input("experiment", "004");
 input("note", "Fruity aroma");
 assert.ok(get("note").classList.contains("font-en"));

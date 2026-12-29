@@ -177,7 +177,11 @@
                     <div class="block-title">基本情報</div>
                     <div class="fields">
                         <div class="field"><label for="experiment" class="font-en" lang="en">Experiment</label><input id="experiment" data-col="Experiment" class="font-en" placeholder="001"></div>
-                        <div class="field"><label for="date" class="font-en" lang="en">Date</label><input id="date" data-col="Date" class="font-en"></div>
+                        <div class="field">
+                            <label for="date" class="font-en" lang="en">Date</label>
+                            <input id="date" data-col="Date" class="font-en" aria-describedby="dateHint">
+                            <small id="dateHint">空欄でTabキーを押すと今日の日付を入力</small>
+                        </div>
                         <div class="field"><label for="fan" class="font-en" lang="en">Fan</label><input id="fan" data-col="Fan" class="font-en" placeholder="1-8"></div>
                         <div class="field"><label for="power" class="font-en" lang="en">Power</label><input id="power" data-col="Power" class="font-en" placeholder="1-8"></div>
                         <div class="field"><label for="green" class="font-en" lang="en">Green Weight (g)</label><input id="green" data-col="Green Weight" class="font-en" inputmode="decimal"></div>
@@ -651,6 +655,13 @@
         byId("existing").addEventListener("input", refresh);
         byId("date").addEventListener("focus", () => {
             byId("date").placeholder = formatLocalDate();
+        });
+        byId("date").addEventListener("keydown", (event) => {
+            const field = event.currentTarget;
+            if (event.key === "Tab" && !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey && !event.isComposing && !field.value) {
+                field.value = formatLocalDate();
+                refresh();
+            }
         });
         byId("entry").addEventListener("input", (event) => {
             const match = /^(drop|devTime)-(min|sec)$/.exec(event.target.id);
