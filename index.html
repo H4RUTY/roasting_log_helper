@@ -156,7 +156,6 @@
                     <p>Markdown表を貼り付け。空欄でもOK</p>
                 </div>
                 <div class="actions">
-                    <button type="button" id="sample">サンプルを読み込む</button>
                     <button type="button" id="clearExisting">クリア</button>
                 </div>
             </div>
@@ -502,12 +501,6 @@
         function tsv(rows) {
             return [COLUMNS, ...rows.map((row) => COLUMNS.map((name) => row[name]))].map((cells) => cells.map((value) => String(value ?? "").replace(/\t/g, " ").replace(/\r\n?|\n/g, "<br>")).join("\t")).join("\n");
         }
-        // Fictional demonstration data; no private roast records are bundled.
-        const sample = [
-            { Experiment: "001", Date: "", Fan: "7", Power: "7", Drop: "8:00", Note: "架空のサンプル（時刻のみ）" },
-            { Experiment: "002", Date: "", Fan: "6", Power: "7", "Green Weight": "100", "Roasted Weight": "88", Drop: "9:10", Note: "架空のサンプル（重量測定）" },
-            { Experiment: "003", Date: "", Fan: "7", Power: "8 → 7(4:30)", "Green Weight": "100", "Roasted Weight": "85", Yellowing: "3:10", Browning: "4:20", "FC-start": "7:20", FC: "7:45", Drop: "8:50", Note: "架空のサンプル（全項目の例）" }
-        ].map((row) => calculate({ ...blankRow(), ...row }).row);
         let state = { rows: [], canCopy: true, canCommit: false };
         let timingSource = "drop";
         let targetStorageAvailable = true;
@@ -672,11 +665,6 @@
             refresh();
         });
         byId("entry").addEventListener("submit", (event) => event.preventDefault());
-        byId("sample").addEventListener("click", () => {
-            if (byId("existing").value.trim() && !window.confirm("既存ログを架空のサンプルに置き換えますか？")) return;
-            byId("existing").value = markdown(sample);
-            refresh();
-        });
         byId("clearExisting").addEventListener("click", () => {
             if (byId("existing").value.trim() && !window.confirm("既存ログ欄をクリアしますか？")) return;
             byId("existing").value = "";

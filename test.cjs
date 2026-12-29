@@ -11,7 +11,7 @@ const context = vm.createContext({
     document: { querySelectorAll: () => [] },
     assert
 });
-vm.runInContext(script.split("const sample =")[0] + `
+vm.runInContext(script.split("let state =")[0] + `
     const row = { ...blankRow(), Experiment: "003", Date: "15 Jan, 2030", Fan: "8 → 5(1:00) → 7(7:00)", Power: "8 → 7(5:00)", "Green Weight": "100", "Roasted Weight": "86.5", Yellowing: "3:00", Browning: "4:30", "FC-start": "7:55", FC: "8:50", Drop: "9:00", Note: "a | b" };
     const computed = calculate(row);
     assert.equal(formatLocalDate(new Date(2030, 0, 5)), "05 Jan, 2030");
@@ -250,14 +250,6 @@ assert.equal(get("targetDtr").value, "15");
 for (const id of timeIds) assert.equal(timeText(id), "");
 assert.equal(timeText("drop", "placeholder"), "");
 assert.equal(timeText("devTime", "placeholder"), "");
-get("sample").listeners.click();
-assert.ok(get("output").value.includes("7:45 | 8:50 | 1:05 | 12.3%"));
-assert.ok(get("output").value.includes("架空のサンプル"));
-assert.ok(get("existing").classList.contains("font-ja"));
-assert.ok(get("output").classList.contains("font-ja"));
-assert.ok(get("status").textContent.includes("既存ログ 3 件"));
-assert.ok(get("resultCount").textContent.includes("3 件"));
-assert.equal(get("experiment").placeholder, "001");
 // Simulate a reload with the same browser storage.
 get("entry").reset();
 get("existing").value = "";

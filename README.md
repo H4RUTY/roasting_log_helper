@@ -10,7 +10,7 @@ A lightweight web app for managing coffee roast logs as Markdown tables.
 
 Open `index.html` in a browser, or deploy the directory as a static site with GitHub Pages. No backend or build step is required.
 
-Roast logs are not stored by the app. Only the target DTR preference is saved in browser storage. The built-in sample is fictional.
+Roast logs are not stored by the app. Only the target DTR preference is saved in browser storage.
 
 ## AI disclosure
 
