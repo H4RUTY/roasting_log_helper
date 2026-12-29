@@ -159,7 +159,7 @@
                     <button type="button" id="clearExisting">クリア</button>
                 </div>
             </div>
-            <textarea id="existing" class="markdown font-en" wrap="off" aria-label="既存のMarkdown表" spellcheck="false" placeholder="| Experiment | Date | Fan | Power | Green Weight | Roasted Weight | Weight Loss | Yellowing | Browning | FC-start | FC | Drop | DevTime | DTR | Note |&#10;| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"></textarea>
+            <textarea id="existing" class="markdown font-en" wrap="off" aria-label="既存のMarkdown表" spellcheck="false" placeholder="| Experiment | Date | Fan | Power | Green Weight | Roasted Weight | Weight Loss | Dry End | FC-start | FCs | Drop | Development Time | DTR | Note |&#10;| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"></textarea>
             <p id="status" role="status" aria-live="polite"></p>
         </section>
         <section aria-labelledby="new-heading">
@@ -191,23 +191,15 @@
                             <label for="targetDtr" class="font-en" lang="en">Target DTR (%)</label>
                             <input id="targetDtr" class="font-en" inputmode="decimal" value="12" aria-describedby="targetHint">
                         </div>
-                        <p class="hint" id="targetHint" role="status" aria-live="polite">FC入力後に予定時刻を表示します。目標値はこのブラウザに保存し、表には記録しません。</p>
+                        <p class="hint" id="targetHint" role="status" aria-live="polite">FCs入力後に予定時刻を表示します。目標値はこのブラウザに保存し、表には記録しません。</p>
                     </div>
                     <div class="fields">
                         <div class="field">
-                            <label for="yellowing-min" class="font-en" lang="en">Yellowing</label>
-                            <div class="time-pair" role="group" aria-label="Yellowing">
-                                <input type="number" id="yellowing-min" class="font-en" min="0" step="1" inputmode="numeric" aria-label="Yellowing 分">
+                            <label for="dryEnd-min" class="font-en" lang="en">Dry End</label>
+                            <div class="time-pair" role="group" aria-label="Dry End">
+                                <input type="number" id="dryEnd-min" class="font-en" min="0" step="1" inputmode="numeric" aria-label="Dry End 分">
                                 <span class="colon font-en" aria-hidden="true">:</span>
-                                <input type="number" id="yellowing-sec" class="font-en" min="0" max="59" step="1" inputmode="numeric" aria-label="Yellowing 秒">
-                            </div>
-                        </div>
-                        <div class="field">
-                            <label for="browning-min" class="font-en" lang="en">Browning</label>
-                            <div class="time-pair" role="group" aria-label="Browning">
-                                <input type="number" id="browning-min" class="font-en" min="0" step="1" inputmode="numeric" aria-label="Browning 分">
-                                <span class="colon font-en" aria-hidden="true">:</span>
-                                <input type="number" id="browning-sec" class="font-en" min="0" max="59" step="1" inputmode="numeric" aria-label="Browning 秒">
+                                <input type="number" id="dryEnd-sec" class="font-en" min="0" max="59" step="1" inputmode="numeric" aria-label="Dry End 秒">
                             </div>
                         </div>
                         <div class="field">
@@ -220,11 +212,11 @@
                             <small>最初のハゼ</small>
                         </div>
                         <div class="field">
-                            <label for="fc-min" class="font-en" lang="en">FC</label>
-                            <div class="time-pair" role="group" aria-label="FC">
-                                <input type="number" id="fc-min" class="font-en" min="0" step="1" inputmode="numeric" aria-label="FC 分">
+                            <label for="fcs-min" class="font-en" lang="en">FCs</label>
+                            <div class="time-pair" role="group" aria-label="FCs">
+                                <input type="number" id="fcs-min" class="font-en" min="0" step="1" inputmode="numeric" aria-label="FCs 分">
                                 <span class="colon font-en" aria-hidden="true">:</span>
-                                <input type="number" id="fc-sec" class="font-en" min="0" max="59" step="1" inputmode="numeric" aria-label="FC 秒">
+                                <input type="number" id="fcs-sec" class="font-en" min="0" max="59" step="1" inputmode="numeric" aria-label="FCs 秒">
                             </div>
                             <small>断続的なハゼの開始</small>
                         </div>
@@ -238,11 +230,11 @@
                             <small>実際の冷却開始</small>
                         </div>
                         <div class="field">
-                            <label for="devTime-min" class="font-en" lang="en">DevTime</label>
-                            <div class="time-pair" role="group" aria-label="DevTime">
-                                <input type="number" id="devTime-min" class="font-en" min="0" step="1" inputmode="numeric" aria-label="DevTime 分">
+                            <label for="devTime-min" class="font-en" lang="en">Development Time</label>
+                            <div class="time-pair" role="group" aria-label="Development Time">
+                                <input type="number" id="devTime-min" class="font-en" min="0" step="1" inputmode="numeric" aria-label="Development Time 分">
                                 <span class="colon font-en" aria-hidden="true">:</span>
-                                <input type="number" id="devTime-sec" class="font-en" min="0" max="59" step="1" inputmode="numeric" aria-label="DevTime 秒">
+                                <input type="number" id="devTime-sec" class="font-en" min="0" max="59" step="1" inputmode="numeric" aria-label="Development Time 秒">
                             </div>
                             <small>実際の仕上げ時間</small>
                         </div>
@@ -250,7 +242,7 @@
                 </div>
                 <div class="metrics" aria-label="自動計算結果">
                     <div class="metric font-en"><span lang="en">Weight Loss</span><output id="lossValue">—</output></div>
-                    <div class="metric font-en"><span lang="en">DevTime</span><output id="devValue">—</output></div>
+                    <div class="metric font-en"><span lang="en">Development Time</span><output id="devValue">—</output></div>
                     <div class="metric font-en"><span lang="en">DTR</span><output id="dtrValue">—</output></div>
                 </div>
                 <div class="field">
@@ -259,7 +251,7 @@
                 </div>
                 <p id="formStatus" role="status" aria-live="polite"></p>
                 <div class="footer-actions">
-                    <span class="hint font-en" lang="en">DevTime = Drop − FC / DTR = DevTime ÷ Drop</span>
+                    <span class="hint font-en" lang="en">Development Time = Drop − FCs<br>DTR = Development Time ÷ Drop</span>
                     <button type="button" id="commit" disabled>ログを確定して次の入力へ</button>
                 </div>
             </form>
@@ -283,18 +275,17 @@
     </main>
     <script>
         "use strict";
-        const COLUMNS = ["Experiment", "Date", "Fan", "Power", "Green Weight", "Roasted Weight", "Weight Loss", "Yellowing", "Browning", "FC-start", "FC", "Drop", "DevTime", "DTR", "Note"];
+        const COLUMNS = ["Experiment", "Date", "Fan", "Power", "Green Weight", "Roasted Weight", "Weight Loss", "Dry End", "FC-start", "FCs", "Drop", "Development Time", "DTR", "Note"];
         const DEFAULT_TARGET_DTR = "12";
         const TARGET_DTR_KEY = "coffee-roasting-log-helper.targetDtr";
-        const DERIVED = ["Weight Loss", "DevTime", "DTR"];
-        const TIMES = ["Yellowing", "Browning", "FC-start", "FC", "Drop"];
+        const DERIVED = ["Weight Loss", "Development Time", "DTR"];
+        const TIMES = ["Dry End", "FC-start", "FCs", "Drop"];
         const TIME_FIELDS = {
-            yellowing: "Yellowing",
-            browning: "Browning",
+            dryEnd: "Dry End",
             fcStart: "FC-start",
-            fc: "FC",
+            fcs: "FCs",
             drop: "Drop",
-            devTime: "DevTime"
+            devTime: "Development Time"
         };
         const byId = (id) => document.getElementById(id);
         const fields = [...document.querySelectorAll("[data-col]")];
@@ -417,32 +408,32 @@
             if (!/^\d+(?:\.\d+)?$/.test(text) || !Number.isFinite(target) || target < 0 || target >= 100) return null;
             return text;
         }
-        function targetPlan(fcText, targetText) {
+        function targetPlan(fcsText, targetText) {
             const text = normalizeTarget(targetText);
             if (text === null) return { drop: "", devTime: "", error: "Target DTRは0以上100未満の数値を入力してください。" };
             if (!text) return { drop: "", devTime: "", error: "" };
             const target = Number(text);
-            const fc = parseTime(fcText);
-            if (fc === null || fc === 0) return { drop: "", devTime: "", error: "" };
-            const drop = Math.round(fc / (1 - target / 100));
+            const fcs = parseTime(fcsText);
+            if (fcs === null || fcs === 0) return { drop: "", devTime: "", error: "" };
+            const drop = Math.round(fcs / (1 - target / 100));
             if (!Number.isSafeInteger(drop)) return { drop: "", devTime: "", error: "計算できる範囲を超えています。" };
-            return { drop: formatTime(drop), devTime: formatTime(drop - fc), error: "" };
+            return { drop: formatTime(drop), devTime: formatTime(drop - fcs), error: "" };
         }
-        function actualTiming(fcText, dropText, devText, source) {
-            const fc = parseTime(fcText);
+        function actualTiming(fcsText, dropText, devText, source) {
+            const fcs = parseTime(fcsText);
             if (source === "devTime") {
                 const dev = parseTime(devText);
                 if (!clean(devText)) return { drop: "", devTime: "", error: "" };
-                if (dev === null) return { drop: "", devTime: devText, error: "DevTimeはm:ss形式にしてください。" };
-                if (fc === null) return { drop: "", devTime: devText, error: "DevTimeからDropを計算するにはFCを入力してください。" };
-                const drop = fc + dev;
+                if (dev === null) return { drop: "", devTime: devText, error: "Development Timeはm:ss形式にしてください。" };
+                if (fcs === null) return { drop: "", devTime: devText, error: "Development TimeからDropを計算するにはFCsを入力してください。" };
+                const drop = fcs + dev;
                 if (!Number.isSafeInteger(drop) || drop === 0) return { drop: "", devTime: devText, error: "Dropを計算できません。" };
                 return { drop: formatTime(drop), devTime: devText, error: "" };
             }
             const drop = parseTime(dropText);
             return {
                 drop: dropText,
-                devTime: fc !== null && drop !== null && drop >= fc && drop > 0 ? formatTime(drop - fc) : "",
+                devTime: fcs !== null && drop !== null && drop >= fcs && drop > 0 ? formatTime(drop - fcs) : "",
                 error: ""
             };
         }
@@ -477,15 +468,15 @@
                     previous = { column, seconds };
                 }
             }
-            const fc = parseTime(row.FC);
+            const fcs = parseTime(row.FCs);
             const drop = parseTime(row.Drop);
             if (drop !== null && drop === 0) errors.push("Dropは0:00より後にしてください。");
-            if (fc !== null && drop !== null) {
-                if (drop > 0 && fc <= drop) {
-                    result.DevTime = formatTime(drop - fc);
-                    result.DTR = ((drop - fc) / drop * 100).toFixed(1) + "%";
+            if (fcs !== null && drop !== null) {
+                if (drop > 0 && fcs <= drop) {
+                    result["Development Time"] = formatTime(drop - fcs);
+                    result.DTR = ((drop - fcs) / drop * 100).toFixed(1) + "%";
                 } else {
-                    result.DevTime = "";
+                    result["Development Time"] = "";
                     result.DTR = "";
                 }
             }
@@ -530,11 +521,11 @@
             }
         }
         function syncTiming() {
-            const fc = readTime("fc");
-            const plan = targetPlan(fc.value, byId("targetDtr").value);
+            const fcs = readTime("fcs");
+            const plan = targetPlan(fcs.value, byId("targetDtr").value);
             const drop = readTime("drop");
             const dev = readTime("devTime");
-            const timing = actualTiming(fc.value, drop.value, dev.value, timingSource);
+            const timing = actualTiming(fcs.value, drop.value, dev.value, timingSource);
             if (timingSource === "devTime") writeTime("drop", dev.valid ? timing.drop : "");
             else writeTime("devTime", drop.valid ? timing.devTime : "");
             suggestTime("drop", plan.drop);
@@ -542,7 +533,7 @@
             const hint = byId("targetHint");
             hint.className = plan.error ? "hint error" : "hint";
             hint.textContent = plan.error || (
-                "FC入力後に予定のDevTimeとDropを薄いグレーで表示します。"
+                "FCs入力後に予定のDevelopment TimeとDropを薄いグレーで表示します。"
                 + (targetStorageAvailable
                     ? "目標値はこのブラウザに保存し、表には記録しません。"
                     : "ブラウザの設定によりTarget DTRを保存できません。")
@@ -621,7 +612,7 @@
             byId("formStatus").className = errors.length ? "error" : "ok";
             byId("formStatus").textContent = errors.join("\n") || (hasEntry ? "新規行を出力に反映しました。" : "入力すると新規行が出力に反映されます。");
             byId("lossValue").textContent = computed.row["Weight Loss"] || "—";
-            byId("devValue").textContent = computed.row.DevTime || "—";
+            byId("devValue").textContent = computed.row["Development Time"] || "—";
             byId("dtrValue").textContent = computed.row.DTR || "—";
             const rows = validNew ? [...oldRows, computed.row] : oldRows;
             const canCopy = !parseError && !errors.length;
