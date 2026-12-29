@@ -1,4 +1,4 @@
-# Coffee Log Helper
+# Coffee Roasting Log Helper
 
 A lightweight web app for managing coffee roast logs as Markdown tables.
 
