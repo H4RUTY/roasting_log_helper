@@ -7,6 +7,35 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+    <script type="text/javascript">
+        const themeKey = "coffee-log-helper.theme";
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+        let theme = "system";
+        try {
+            const saved = localStorage.getItem(themeKey);
+            if (saved === "dark" || saved === "light") theme = saved;
+        } catch { /* Storage is optional. */ }
+
+        function applyTheme() {
+            const dark = theme === "system" ? systemDark.matches : theme === "dark";
+            document.documentElement.dataset.theme = dark ? "dark" : "light";
+        }
+        applyTheme();
+        systemDark.addEventListener("change", applyTheme);
+        window.addEventListener("pageshow", applyTheme);
+        document.addEventListener("DOMContentLoaded", () => {
+            for (const radio of document.querySelectorAll('input[name="theme"]')) {
+                radio.checked = radio.value === theme;
+                radio.addEventListener("change", () => {
+                    theme = radio.value;
+                    applyTheme();
+                    try {
+                        localStorage.setItem(themeKey, theme);
+                    } catch { /* Keep the selection for this page. */ }
+                });
+            }
+        });
+    </script>
     <style>
         :root {
             color-scheme: light;
@@ -25,22 +54,20 @@
             --error: #8f2828;
             --warn: #444444;
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                color-scheme: dark;
-                --ink: #ededed;
-                --muted: #bdbdbd;
-                --line: #777777;
-                --paper: #1c1c1c;
-                --page: #101010;
-                --band: #080808;
-                --hover: #cccccc;
-                --markdown: #151515;
-                --planning: #282828;
-                --highlight: #383838;
-                --error: #ff9999;
-                --warn: #dddddd;
-            }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --ink: #ffffff;
+            --muted: #c2c2c2;
+            --line: #666666;
+            --paper: #0a0a0a;
+            --page: #000000;
+            --band: #000000;
+            --hover: #dddddd;
+            --markdown: #000000;
+            --planning: #171717;
+            --highlight: #303030;
+            --error: #ff9999;
+            --warn: #dddddd;
         }
         * { box-sizing: border-box; }
         body {
@@ -73,6 +100,18 @@
         h1, h2, p { margin: 0; }
         h1 { font-family: var(--font-ja); font-weight: 400; font-size: clamp(29px, 4vw, 42px); letter-spacing: -.025em; line-height: 1.12; }
         h2 { font-size: 22px; letter-spacing: .015em; font-weight: 500; }
+        .header-tools { display: grid; justify-items: end; gap: 6px; flex: none; }
+        .themes { display: flex; border: 1px solid #666; border-radius: 24px; padding: 3px; }
+        .themes label { display: grid; position: relative; cursor: pointer; }
+        .themes input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        .themes svg {
+            width: 36px; height: 36px; padding: 9px; border-radius: 50%;
+            fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+            color: #ccc;
+        }
+        .themes label:hover svg { background: #333; color: #fff; }
+        .themes input:checked + svg { background: #fff; color: #000; }
+        .themes input:focus-visible + svg { outline: 2px solid #fff; outline-offset: 2px; }
         .local { font-size: 12px; color: #d4d4d4; white-space: nowrap; }
         main { padding-top: 25px; padding-bottom: 60px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
         section { min-width: 0; max-width: 100%; background: var(--paper); border: 1px solid var(--ink); border-radius: 0; padding: 24px; }
@@ -135,6 +174,8 @@
             section { padding: 16px; }
             .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .section-head { flex-wrap: wrap; }
+            .head-inner { gap: 10px; align-items: flex-start; }
+            h1 { font-size: clamp(20px, 5vw, 29px); }
             .local { display: none; }
             .metric { padding: 10px; }
             .metric output { font-size: 22px; }
@@ -166,7 +207,23 @@
             <div>
                 <h1 class="font-en" lang="en">Coffee Roasting Log Helper</h1>
             </div>
-            <span class="local">Target DTR設定のみ保存</span>
+            <div class="header-tools">
+                <div class="themes" role="radiogroup" aria-label="表示テーマ">
+                    <label title="Light">
+                        <input type="radio" name="theme" value="light" aria-label="Light">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>
+                    </label>
+                    <label title="Dark">
+                        <input type="radio" name="theme" value="dark" aria-label="Dark">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg>
+                    </label>
+                    <label title="System">
+                        <input type="radio" name="theme" value="system" aria-label="System">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM12 17v4m-4 0h8"/></svg>
+                    </label>
+                </div>
+                <span class="local">Target DTRとテーマのみ保存</span>
+            </div>
         </div>
     </header>
     <main>
